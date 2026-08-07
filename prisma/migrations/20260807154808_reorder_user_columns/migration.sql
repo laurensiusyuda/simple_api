@@ -1,0 +1,1 @@
+ALTER TABLE `User` MODIFY COLUMN `password` VARCHAR(191) NOT NULL AFTER `email`;
