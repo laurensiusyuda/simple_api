@@ -17,6 +17,10 @@ export const validateAddUser = [
     .withMessage("Password Minimal 6 Karakter"),
 ];
 
+export const validateAddUserRole = [
+  body("name").notEmpty().withMessage("Name Wajib Diisi"),
+];
+
 export const handleValidationErrors = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {

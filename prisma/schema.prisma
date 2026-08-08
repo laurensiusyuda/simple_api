@@ -4,17 +4,23 @@ generator client {
 
 datasource db {
   provider = "mysql"
-  url      = env("DATABASE_URL")
-}
 
-model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  password  String
-  name      String?
-  createdAt DateTime @default(now())
+  url = env("DATABASE_URL")
 }
 
 model UserRole {
-  
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  users User[]
+}
+
+model User {
+  id         Int  @id @default(autoincrement())
+  userRoleId Int? @map("user_role_id")
+
+  email     String    @unique
+  password  String
+  name      String?
+  createdAt DateTime  @default(now())
+  userRole  UserRole? @relation(fields: [userRoleId], references: [id])
 }
