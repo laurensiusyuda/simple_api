@@ -18,9 +18,13 @@ model User {
   id         Int  @id @default(autoincrement())
   userRoleId Int? @map("user_role_id")
 
-  email     String    @unique
-  password  String
-  name      String?
-  createdAt DateTime  @default(now())
-  userRole  UserRole? @relation(fields: [userRoleId], references: [id])
+  email       String    @unique
+  password    String
+  name        String?
+  phoneNumber String?
+  createdAt   DateTime  @default(now())
+  isEmailValidate      Int?      @default(0)
+  emailVerifyToken     String?   @unique
+  emailVerifyExpiresAt DateTime?
+  userRole    UserRole? @relation(fields: [userRoleId], references: [id])
 }

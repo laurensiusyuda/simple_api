@@ -1,17 +1,13 @@
 import express from "express";
-import { addUser, addRoleUser } from "../controllers/userController.js";
+
+import { addUser } from "../controllers/userController.js";
+import { validate } from "../middleware/validationMiddleware.js";
+
 import {
-  validateAddUser,
-  validateAddUserRole,
-  handleValidationErrors,
+    validateAddUser,
 } from "../validator/userValidator.js";
 
 const router = express.Router();
-router.post("/register", validateAddUser, handleValidationErrors, addUser);
-router.post(
-  "/add-role",
-  validateAddUserRole,
-  handleValidationErrors,
-  addRoleUser,
-);
+router.post("/register", validateAddUser, validate, addUser);
+
 export default router;

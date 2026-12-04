@@ -1,22 +1,12 @@
 import "dotenv/config";
-import mariadb from "mariadb";
+import mysql from "mysql2/promise";
 
 async function testConnection() {
   try {
-    const dbUrl = new URL(process.env.DATABASE_URL);
-
-    const pool = mariadb.createPool({
-      host: dbUrl.hostname,
-      port: Number(dbUrl.port) || 3306,
-      user: dbUrl.username,
-      password: dbUrl.password,
-      database: dbUrl.pathname.replace("/", ""),
-      acquireTimeout: 10000,
-    });
-
-    const conn = await pool.getConnection();
+    const conn = await mysql.createConnection(process.env.DATABASE_URL);
+    await conn.ping();
     console.log("✅ Successfully connected to the database!");
-    conn.release();
+    await conn.end();
     process.exit(0);
   } catch (err) {
     console.error("❌ Database connection failed:", err.message);

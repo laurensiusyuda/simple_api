@@ -1,29 +1,43 @@
 {
-    "name": "simple_api",
-    "version": "1.0.0",
-    "type": "module",
-    "main": "index.js",
-    "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1",
-        "dev": "node --watch index.js"
-    },
-    "keywords": [],
-    "author": "",
-    "license": "ISC",
-    "description": "",
-    "dependencies": {
-        "@prisma/client": "^6.19.3",
-        "bcrypt": "^6.0.0",
-        "dotenv": "^17.4.2",
-        "express": "^5.2.1",
-        "express-validator": "^7.3.2",
-        "jsonwebtoken": "^9.0.3",
-        "mysql2": "^3.23.2",
-        "ppk-to-openssh": "^3.2.0",
-        "prisma": "^6.19.3",
-        "ssh2-sftp-client": "^12.1.1"
-    },
-    "devDependencies": {
-        "nodemon": "^3.1.14"
-    }
+  "name": "simple_api",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:test": "node test-db.js",
+    "prisma:format": "prisma format",
+    "prisma:generate": "prisma generate",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:create": "prisma migrate dev --create-only",
+    "migrate:deploy": "prisma migrate deploy",
+    "migrate:status": "prisma migrate status",
+    "migrate:reset": "prisma migrate reset",
+    "studio": "prisma studio",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.23.2",
+    "nodemailer": "^10.6.3",
+    "ppk-to-openssh": "^3.2.0",
+    "prisma": "^6.12.0",
+    "ssh2-sftp-client": "^12.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11",
+    "prettier": "^3.10.2"
+  }
 }

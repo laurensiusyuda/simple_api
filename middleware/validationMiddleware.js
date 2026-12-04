@@ -6,11 +6,11 @@ export const validate = (req, res, next) => {
         return res.status(400).json({
             status: 0,
             message: "Validasi Gagal",
-            errors: errors.array().map(err => ({
+            errors: errors.array().map((err) => ({
                 field: err.path,
-                message: err.msg
-            }))
+                message: err.msg,
+            })),
         });
     }
     next();
-}
+};

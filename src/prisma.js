@@ -1,15 +1,13 @@
-// src/prisma.js
 import { PrismaClient } from "@prisma/client";
-import dotenv from "dotenv";
 
-dotenv.config();
-
+// Simpan instance di globalThis agar tidak membuat koneksi baru
+// setiap kali file di-reload (mis. saat `node --watch`).
 const globalForPrisma = globalThis;
 
-if (!globalForPrisma.prisma) {
-  globalForPrisma.prisma = new PrismaClient();
-}
+const prisma = globalForPrisma.prisma ?? new PrismaClient();
 
-const prisma = globalForPrisma.prisma;
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
+}
 
 export default prisma;
