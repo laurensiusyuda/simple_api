@@ -10,6 +10,7 @@
     "format:check": "prettier --check .",
     "db:test": "node test-db.js",
     "prisma:format": "prisma format",
+    "prisma:validate": "prisma validate",
     "prisma:generate": "prisma generate",
     "migrate:dev": "prisma migrate dev",
     "migrate:create": "prisma migrate dev --create-only",
