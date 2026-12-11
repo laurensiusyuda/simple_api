@@ -5,3 +5,9 @@ node_modules/
 
 # Dokumentasi lokal, tidak ikut di-push
 docs/
+
+# AI agent & skill files (tidak ikut di-push ke branch bersih)
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
